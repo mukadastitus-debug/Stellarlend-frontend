@@ -7,17 +7,23 @@ import { Transactions } from "@/components/shared/common/Transaction";
 import { PageHeader } from "@/components/shared/common";
 import TransactionFilters from "@/components/features/dashboard/components/TransactionFilters";
 import { TransactionsSummaryHeader } from "@/components/features/dashboard/components";
+import { TransactionExportButton } from "@/components/features/dashboard/components/TransactionExportButton";
 import { useTransactionSummary } from "@/hooks/useTransactionSummary";
-
-// Lazy load Bank icon to reduce initial bundle size
-const Bank = dynamic(() => import("@/components/shared/ui/icons/Bank").then(mod => ({ default: mod.Bank })), {
-  loading: () => <IconPlaceholder />,
-  ssr: true,
-});
+import type { TransactionFilters as TransactionFiltersType } from "@/lib/transactions/types";
 
 export default function TransactionsPage() {
   const [totalCount, setTotalCount] = useState(0);
   const { inflow, outflow, net, isLoading } = useTransactionSummary();
+  const searchParams = useSearchParams();
+
+  const filters = useMemo<TransactionFiltersType>(() => ({
+    search: searchParams.get("search") ?? "",
+    status: (searchParams.get("status") as TransactionFiltersType["status"]) ?? "All",
+    type: searchParams.get("type") ?? "",
+    asset: searchParams.get("asset") ?? "",
+    dateFrom: searchParams.get("fromDate") ?? "",
+    dateTo: searchParams.get("toDate") ?? "",
+  }), [searchParams]);
 
   return (
     <DashboardLayout>

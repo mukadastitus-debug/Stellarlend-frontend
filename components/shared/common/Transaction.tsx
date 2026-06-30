@@ -11,6 +11,7 @@ import {
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { format } from "date-fns";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Pagination } from "./Pagination";
 import { EmptyState } from "./EmptyState";
@@ -634,10 +635,15 @@ export const Transactions = ({
                       className="border-b border-gray-300 whitespace-nowrap last:border-0 hover:bg-gray-50 transition text-black"
                     >
                       <td className="py-3 px-4">
-                        <div className="font-medium text-black">{txn.type}</div>
-                        <div className="text-sm font-normal text-[#667185]">
-                          #{txn.id}
-                        </div>
+                        <Link
+                          href={`/dashboard/transactions/${txn.id}`}
+                          className="block rounded hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                        >
+                          <div className="font-medium text-black">{txn.type}</div>
+                          <div className="text-sm font-normal text-[#667185]">
+                            #{txn.id}
+                          </div>
+                        </Link>
                       </td>
                       <td className="py-3 px-4 font-mono">
                         {txn.amount > 0
@@ -755,7 +761,10 @@ export const Transactions = ({
                   className="p-4 border border-gray-200 rounded-xl bg-white shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="flex justify-between items-start mb-3">
-                    <div className="flex flex-col">
+                    <Link
+                      href={`/dashboard/transactions/${txn.id}`}
+                      className="flex flex-col rounded hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                    >
                       <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
                         Type
                       </span>
@@ -763,7 +772,7 @@ export const Transactions = ({
                       <div className="text-xs text-gray-500 font-mono">
                         #{txn.id}
                       </div>
-                    </div>
+                    </Link>
                     <StatusBadge
                       variant={transactionStatusToVariant(txn.status)}
                       label={txn.status}
